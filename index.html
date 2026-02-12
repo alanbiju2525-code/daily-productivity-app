@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Productivity Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Top Navbar -->
+  <nav class="navbar">
+    <div class="logo">⚡ Productivity Tracker</div>
+    <div class="nav-right">
+      <div class="streak">🔥 Streak: <span id="streakCount">0</span></div>
+      <button id="themeToggle">🌙</button>
+      <div class="avatar">👤</div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="container">
+
+    <!-- Hero Dashboard -->
+    <section class="dashboard">
+      <div class="progress-card">
+        <h2>Today's Productivity</h2>
+        <div class="progress-ring">
+          <svg width="140" height="140">
+            <circle cx="70" cy="70" r="60" stroke="#333" stroke-width="10" fill="none"/>
+            <circle id="progressCircle" cx="70" cy="70" r="60" stroke="#00ffcc" stroke-width="10"
+              fill="none" stroke-dasharray="377" stroke-dashoffset="377" stroke-linecap="round"/>
+          </svg>
+          <div class="progress-text"><span id="productivityPercent">0%</span></div>
+        </div>
+        <p><strong>Earned:</strong> <span id="earnedPoints">0</span></p>
+        <p><strong>Possible:</strong> <span id="possiblePoints">0</span></p>
+        <span id="performanceBadge" class="badge">No Data</span>
+      </div>
+    </section>
+
+    <!-- Task Creation -->
+    <section class="task-form-card">
+      <h3>Add New Task</h3>
+      <div class="form-grid">
+        <input type="text" id="taskName" placeholder="Task Name">
+        <input type="number" id="taskTime" placeholder="Planned Time (minutes)">
+        <input type="number" id="taskPoints" placeholder="Total Points">
+        <button onclick="addTask()">➕ Add Task</button>
+      </div>
+    </section>
+
+    <!-- Tasks List -->
+    <section id="taskList" class="tasks-section"></section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
